@@ -1,0 +1,217 @@
+<Window x:Class="LegoFinder.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="LEGO Finder" Width="1280" Height="780"
+        WindowStyle="None" ResizeMode="CanResize"
+        Background="{StaticResource BrushBgWindow}"
+        MouseDown="Window_MouseDown">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="44"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="80"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="{StaticResource BrushBgPanel}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="8"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Background="{StaticResource BrushAccentYellow}"/>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Background="{StaticResource BrushAccentYellow}"
+                            Padding="6,2" Margin="12,0,10,0" CornerRadius="2">
+                        <TextBlock Text="LEGO" FontWeight="Black" FontSize="13"
+                                   Foreground="{StaticResource BrushTextOnAccent}"/>
+                    </Border>
+                    <TextBlock Text="FINDER" Foreground="{StaticResource BrushTextWhite}"
+                               FontWeight="Bold" FontSize="14" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal">
+                    <Button Name="statsBtn" Content="Stats" Style="{StaticResource AppButton}" Click="StatsBtn_Click"/>
+                    <Button Content="✕"                             Style="{StaticResource WindowCloseButton}" Click="CloseBtn_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <TabControl Grid.Row="1" Name="navTabControl"
+                    Background="{StaticResource BrushBgPanel}"
+                    BorderThickness="0">
+
+            <TabItem Header="PRODUCTS">
+                <Grid>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled"
+                                  Padding="8">
+                        <ListBox Name="productTilesListBox"
+                                 Background="Transparent" BorderThickness="0"
+                                 ItemContainerStyle="{StaticResource TileItemStyle}"
+                                 ItemTemplate="{StaticResource ProductTileTemplate}"
+                                 SelectionChanged="ProductTiles_SelectionChanged"
+                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                            <ListBox.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel Orientation="Horizontal"/>
+                                </ItemsPanelTemplate>
+                            </ListBox.ItemsPanel>
+                        </ListBox>
+                    </ScrollViewer>
+                    <Border Name="productsLoadingOverlay"
+                            Background="{StaticResource BrushBgWindow}">
+                        <TextBlock Text="Loading..."
+                                   Foreground="{StaticResource BrushTextWhite}"
+                                   FontSize="14"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"/>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="SETS">
+                <Grid>
+                    <DataGrid Name="setsDataGrid"
+                              AutoGenerateColumns="True"
+                              AutoGeneratingColumn="SetsDataGrid_AutoGeneratingColumn"
+                              SelectionChanged="SetsDataGrid_SelectionChanged"/>
+                    <Border Name="setsLoadingOverlay"
+                            Background="{StaticResource BrushBgWindow}">
+                        <TextBlock Text="Loading..."
+                                   Foreground="{StaticResource BrushTextWhite}"
+                                   FontSize="14"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"/>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="MINIFIGS">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="0" Background="{StaticResource BrushBgPanel}" Padding="12,6">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock Text="Tick the IsFavorite checkbox to mark a minifig for export. Only favourites are written to the CSV."
+                                       Foreground="{StaticResource BrushTextDim}"
+                                       FontSize="11" VerticalAlignment="Center"
+                                       Margin="0,0,16,0"/>
+                            <Button Content="Export Favourites"
+                                    Style="{StaticResource PrimaryActionButton}"
+                                    Click="ExportFavoritesBtn_Click"/>
+                        </StackPanel>
+                    </Border>
+
+                    <DataGrid Grid.Row="1"
+                              Name="minifsDataGrid"
+                              AutoGenerateColumns="True"
+                              AutoGeneratingColumn="MinifsDataGrid_AutoGeneratingColumn"
+                              SelectionChanged="MinifsDataGrid_SelectionChanged"/>
+
+                    <Border Grid.Row="0" Grid.RowSpan="2"
+                            Name="minifsLoadingOverlay"
+                            Background="{StaticResource BrushBgWindow}">
+                        <TextBlock Text="Loading..."
+                                   Foreground="{StaticResource BrushTextWhite}"
+                                   FontSize="14"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"/>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="THEMES">
+                <Grid Margin="16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="340"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="ADD THEME"
+                                   Foreground="{StaticResource BrushAccentYellow}"
+                                   FontSize="11" FontWeight="Bold" Margin="0,0,0,12"/>
+                        <Grid Margin="0,0,0,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="60"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBox Grid.Column="0" Name="themeNameTextBox"
+                                     Style="{StaticResource LegoTextBox}" Margin="0,0,6,0"/>
+                            <Button  Grid.Column="1" Content="ADD"
+                                     Style="{StaticResource PrimaryActionButton}"
+                                     Click="AddThemeBtn_Click"/>
+                        </Grid>
+                    </StackPanel>
+
+                    <ListBox Grid.Column="1" Name="themesListBox" Margin="20,0,0,0"
+                             Style="{StaticResource LegoListBox}"
+                             DisplayMemberPath="Name"/>
+                </Grid>
+            </TabItem>
+
+        </TabControl>
+
+        <Border Grid.Row="2" Background="{StaticResource BrushBgPanel}"
+                BorderBrush="{StaticResource BrushAccentYellow}"
+                BorderThickness="0,2,0,0">
+            <Grid Margin="12,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="60"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <Image Grid.Column="0" Name="detailImage"
+                       Width="50" Height="50" Stretch="Uniform" Margin="0,6"/>
+
+                <Border Grid.Column="1" Width="2"
+                        Background="{StaticResource BrushBorder}" Margin="10,8"/>
+
+                <StackPanel Grid.Column="2" VerticalAlignment="Center" Margin="8,0">
+                    <TextBlock Name="detailIdTextBlock"
+                               Foreground="{StaticResource BrushTextDim}" FontSize="10"/>
+                    <TextBlock Name="detailNameTextBlock"
+                               Foreground="{StaticResource BrushTextWhite}"
+                               FontSize="14" FontWeight="Bold" TextTrimming="CharacterEllipsis"/>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Name="detailThemeTextBlock"
+                                   Foreground="{StaticResource BrushAccentYellow}"
+                                   FontSize="10" Margin="0,0,12,0"/>
+                        <TextBlock Name="detailPartsTextBlock"
+                                   Foreground="{StaticResource BrushTextDim}"
+                                   FontSize="10" Margin="0,0,12,0"/>
+                        <TextBlock Name="detailYearTextBlock"
+                                   Foreground="{StaticResource BrushTextDim}" FontSize="10"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <Border Grid.Column="3" Name="typeBadge"
+                        Background="{StaticResource BrushAccentYellow}"
+                        CornerRadius="3" Padding="8,3" Margin="8,0"
+                        VerticalAlignment="Center">
+                    <TextBlock Name="detailTypeTextBlock"
+                               Text="-" FontSize="10" FontWeight="Bold"
+                               Foreground="{StaticResource BrushTextOnAccent}"/>
+                </Border>
+
+                <Button Grid.Column="4" Content="↗ Detail"
+                        Style="{StaticResource DetailActionButton}"
+                        Margin="4,0" VerticalAlignment="Center"
+                        Click="PopOutBtn_Click"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

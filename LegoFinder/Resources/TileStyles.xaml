@@ -1,0 +1,70 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Style x:Key="TileItemStyle" TargetType="ListBoxItem">
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="Margin" Value="0"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ListBoxItem">
+                    <ContentPresenter/>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="ProductTileBorderStyle" TargetType="Border">
+        <Setter Property="BorderBrush" Value="{StaticResource BrushBorder}"/>
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}"
+                         Value="True">
+                <Setter Property="BorderBrush" Value="{StaticResource BrushAccentYellow}"/>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <DataTemplate x:Key="ProductTileTemplate">
+        <Border Width="150" Height="185" Margin="5"
+                Background="{StaticResource BrushBgPanel}"
+                BorderThickness="2" CornerRadius="3"
+                Cursor="Hand"
+                Style="{StaticResource ProductTileBorderStyle}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="52"/>
+                </Grid.RowDefinitions>
+
+                <Border Grid.Row="0" Background="{StaticResource BrushBgViewer}"
+                        CornerRadius="2,2,0,0">
+                    <Grid>
+                        <TextBlock Text="[ NO IMAGE ]"
+                                   Foreground="{StaticResource BrushTextDim}"
+                                   FontSize="9"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"/>
+                        <Image Source="{Binding TileImagePath}"
+                               Stretch="Uniform" Margin="6"/>
+                    </Grid>
+                </Border>
+
+                <Border Grid.Row="1" Background="{StaticResource BrushBgStatBox}"
+                        CornerRadius="0,0,2,2" Padding="6,5">
+                    <StackPanel>
+                        <TextBlock Text="{Binding ThemeName}"
+                                   Foreground="{StaticResource BrushAccentYellow}"
+                                   FontSize="9" FontWeight="Bold"
+                                   TextTrimming="CharacterEllipsis"/>
+                        <TextBlock Text="{Binding Name}"
+                                   Foreground="{StaticResource BrushTextWhite}"
+                                   FontSize="10" TextWrapping="NoWrap"
+                                   TextTrimming="CharacterEllipsis"
+                                   Margin="0,2,0,0"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+    </DataTemplate>
+
+</ResourceDictionary>

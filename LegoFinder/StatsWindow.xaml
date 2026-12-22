@@ -1,0 +1,77 @@
+<Window x:Class="LegoFinder.StatsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Inventory Statistics" Width="760" Height="560"
+        WindowStyle="None" ResizeMode="CanResize"
+        Background="{StaticResource BrushBgWindow}"
+        MouseDown="Window_MouseDown">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="36"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="{StaticResource BrushBgPanel}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="8"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Border Grid.Column="0" Background="{StaticResource BrushAccentYellow}"/>
+                <TextBlock Grid.Column="1" Text="INVENTORY STATISTICS"
+                           Foreground="{StaticResource BrushTextWhite}"
+                           FontWeight="Bold" FontSize="12"
+                           VerticalAlignment="Center" Margin="12,0"/>
+                <Button Grid.Column="2" Content="✕"
+                        Style="{StaticResource SmallWindowCloseButton}"
+                        Click="CloseBtn_Click"/>
+            </Grid>
+        </Border>
+
+        <TabControl Grid.Row="1" Margin="8">
+
+            <TabItem Header="Overview">
+                <StackPanel Margin="16">
+                    <TextBlock Text="INVENTORY OVERVIEW"
+                               Foreground="{StaticResource BrushTextDim}"
+                               FontSize="10" FontWeight="Bold" Margin="0,0,0,12"/>
+                    <UniformGrid Rows="1" Columns="3">
+                        <Border Style="{StaticResource StatBox}">
+                            <StackPanel>
+                                <TextBlock Name="totalSetsVal"   Text="0" Style="{StaticResource StatVal}"/>
+                                <TextBlock Text="SETS"                    Style="{StaticResource StatLabel}"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource StatBox}">
+                            <StackPanel>
+                                <TextBlock Name="totalMinifsVal" Text="0" Style="{StaticResource StatVal}"/>
+                                <TextBlock Text="MINIFIGS"                Style="{StaticResource StatLabel}"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource StatBox}">
+                            <StackPanel>
+                                <TextBlock Name="grandTotalVal"  Text="0" Style="{StaticResource StatVal}"/>
+                                <TextBlock Text="TOTAL"                   Style="{StaticResource StatLabel}"/>
+                            </StackPanel>
+                        </Border>
+                    </UniformGrid>
+                </StackPanel>
+            </TabItem>
+
+            <TabItem Header="Themes">
+                <DataGrid Name="statsThemeDataGrid"
+                          Margin="8"
+                          AutoGenerateColumns="True"/>
+            </TabItem>
+
+            <TabItem Header="Top Sets">
+                <DataGrid Name="statsTopSetsDataGrid"
+                          Margin="8"
+                          AutoGenerateColumns="True"/>
+            </TabItem>
+
+        </TabControl>
+    </Grid>
+</Window>
